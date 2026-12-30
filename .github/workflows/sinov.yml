@@ -4,12 +4,13 @@ on:
     branches: [yordamchi-sinov]
 permissions:
   contents: write
-concurrency:
-  group: sinov
-  cancel-in-progress: true
 jobs:
   tekshir:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -21,4 +22,4 @@ jobs:
         if: always()
         run: |
           git config user.name Yordamchi; git config user.email noreply@github.com
-          mv n /tmp/n; git checkout --orphan yordamchi-natija; git rm -rfq --cached .; rm -rf .github; mv /tmp/n n; git add -f n; git commit -qm "Natija ${GITHUB_SHA::7}"; git push -f origin yordamchi-natija
+          mv n /tmp/n; git checkout --orphan yordamchi-natija; git rm -rfq --cached .; rm -rf .github; mv /tmp/n n; git add -f n; git commit -qm "Natija ${GITHUB_SHA::7}"; git push -f origin yordamchi-natija-${{ matrix.os }}
