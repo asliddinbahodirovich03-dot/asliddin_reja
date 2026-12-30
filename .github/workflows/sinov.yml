@@ -1,0 +1,24 @@
+name: Yordamchi sinovi
+on:
+  push:
+    branches: [yordamchi-sinov]
+permissions:
+  contents: write
+concurrency:
+  group: sinov
+  cancel-in-progress: true
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Muhit
+        run: |
+          mkdir -p n; { uname -a; nproc; free -g; df -h /; ls -la /dev/kvm; echo "SDK=$ANDROID_HOME"; ls $ANDROID_HOME; ls $ANDROID_HOME/build-tools | tail -3; ls $ANDROID_HOME/system-images 2>/dev/null; java -version; which pulseaudio ffmpeg python3; $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E 'system-images;android-3[3-7][^|]*x86_64' ; } > n/muhit.txt 2>&1
+          for u in "https://www.youtube.com/results?search_query=motivatsiya" https://huggingface.co/datasets/google/fleurs/resolve/main/data/uz_uz/test.tsv; do curl -sL -o /tmp/x -w "%{http_code} %{size_download} $u\n" "$u"; done >> n/muhit.txt 2>&1
+      - name: Natija
+        if: always()
+        run: |
+          git config user.name Yordamchi; git config user.email noreply@github.com
+          mv n /tmp/n; git checkout --orphan yordamchi-natija; git rm -rfq --cached .; rm -rf .github; mv /tmp/n n; git add -f n; git commit -qm "Natija ${GITHUB_SHA::7}"; git push -f origin yordamchi-natija
